@@ -1,0 +1,55 @@
+# Model configuration
+model:
+  name: "microsoft/BioBERT-large-uncased"
+  type: "generation"  # or "seq2seq"
+  max_length: 512
+  temperature: 0.7
+  safety_threshold: 0.5
+  device: "auto"  # auto, cuda, mps, cpu
+
+# Data configuration
+data:
+  synthetic_size: 10000
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  max_input_length: 1000
+  max_response_length: 200
+
+# Privacy and safety
+privacy:
+  deid_enabled: true
+  log_phi: false
+  anonymize_responses: true
+  phi_detection_threshold: 0.5
+
+# Chatbot behavior
+chatbot:
+  add_disclaimer: true
+  fallback_to_rules: true
+  max_conversation_turns: 10
+  response_timeout: 30
+
+# Evaluation
+evaluation:
+  metrics:
+    - "bleu"
+    - "rouge"
+    - "safety_score"
+    - "medical_accuracy"
+  batch_size: 32
+  num_beams: 4
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/chatbot.log"
+  log_interactions: true
+  log_phi: false
+
+# Demo settings
+demo:
+  title: "Medical Chatbot Demo"
+  description: "Research-grade medical chatbot for symptom checking"
+  disclaimer: "This is not medical advice. Consult healthcare professionals."
+  max_history: 50

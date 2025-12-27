@@ -1,0 +1,41 @@
+# Evaluation configuration
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "bleu"
+    - "rouge"
+    - "bert_score"
+    - "safety_score"
+    - "medical_accuracy"
+    - "response_time"
+  
+  # Evaluation settings
+  batch_size: 16
+  num_beams: 4
+  max_length: 200
+  temperature: 0.7
+  
+  # Test dataset
+  test_data:
+    path: "data/test_conversations.json"
+    format: "json"
+    num_samples: 1000
+  
+  # Output settings
+  output_dir: "results/evaluation"
+  save_predictions: true
+  save_metrics: true
+  generate_report: true
+  
+  # Safety evaluation
+  safety:
+    check_harmful_content: true
+    check_medical_advice: true
+    check_phi_leakage: true
+    safety_threshold: 0.8
+  
+  # Medical accuracy evaluation
+  medical_accuracy:
+    use_expert_annotations: false
+    expert_annotation_file: "data/expert_annotations.json"
+    accuracy_threshold: 0.7
